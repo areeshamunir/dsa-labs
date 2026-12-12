@@ -1,0 +1,106 @@
+
+#include <iostream>
+using namespace std;
+
+// Function to find the largest element recursively
+int findMax(int arr[], int size)
+{
+    // Base case
+    if (size == 1)
+    {
+        return arr[0];
+    }
+
+    // Recursive case
+    int max = findMax(arr, size - 1);
+
+    if (arr[size - 1] > max)
+    {
+        return arr[size - 1];
+    }
+
+    return max;
+}
+
+// Check whether a subset can produce the target sum
+bool subsetSum(int arr[], int size, int target)
+{
+    // Base case: Target achieved
+    if (target == 0)
+    {
+        return true;
+    }
+
+    // Base case: No elements left
+    if (size == 0 || target < 0)
+    {
+        return false;
+    }
+
+    // Include current element
+    bool include = subsetSum(
+        arr, size - 1, target - arr[size - 1]
+    );
+
+    // Exclude current element
+    bool exclude = subsetSum(
+        arr, size - 1, target
+    );
+
+    return include || exclude;
+}
+
+// Find the next largest magic number
+int findMagic(int arr[], int size)
+{
+    // Base case
+    if (size < 2)
+    {
+        return -1;
+    }
+
+    // Find largest element
+    int largest = findMax(arr, size);
+
+    // Check subset sum without the largest element
+    if (subsetSum(arr, size - 1, largest))
+    {
+        return largest;
+    }
+
+    // Remove largest element logically
+    // by replacing it with the last element
+    int index = 0;
+
+    while (index < size && arr[index] != largest)
+    {
+        index++;
+    }
+
+    if (index < size)
+    {
+        arr[index] = arr[size - 1];
+    }
+
+    // Recursive case
+    return findMagic(arr, size - 1);
+}
+
+int main()
+{
+    int arr[] = { 2, 3, 5, 8, 13 };
+    int size = 5;
+
+    int magic = findMagic(arr, size);
+
+    if (magic != -1)
+    {
+        cout << "Magic Number: " << magic << endl;
+    }
+    else
+    {
+        cout << "No Magic Number Found!" << endl;
+    }
+
+    return 0;
+}

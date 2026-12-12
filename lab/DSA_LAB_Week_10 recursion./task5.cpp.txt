@@ -1,0 +1,223 @@
+
+#include <iostream>
+using namespace std;
+
+// Node structure
+struct Node
+{
+    int data;
+    Node* next;
+};
+
+// 1. Insert at the beginning recursively
+Node* insertBeginning(Node* head, int value)
+{
+    Node* newNode = new Node;
+    newNode->data = value;
+    newNode->next = head;
+
+    return newNode;
+}
+
+// 2. Insert at the end recursively
+Node* insertEnd(Node* head, int value)
+{
+    // Base case
+    if (head == NULL)
+    {
+        Node* newNode = new Node;
+        newNode->data = value;
+        newNode->next = NULL;
+        return newNode;
+    }
+
+    // Recursive case
+    head->next = insertEnd(head->next, value);
+
+    return head;
+}
+
+// 3. Insert at a given position recursively
+Node* insertPosition(Node* head, int value, int pos)
+{
+    // Invalid position
+    if (pos < 1)
+    {
+        cout << "Invalid position!" << endl;
+        return head;
+    }
+
+    // Insert at position 1
+    if (pos == 1)
+    {
+        Node* newNode = new Node;
+        newNode->data = value;
+        newNode->next = head;
+        return newNode;
+    }
+
+    // Position is beyond the list
+    if (head == NULL)
+    {
+        cout << "Invalid position!" << endl;
+        return NULL;
+    }
+
+    // Recursive case
+    head->next = insertPosition(head->next, value, pos - 1);
+
+    return head;
+}
+
+// 4. Delete a node by value recursively
+Node* deleteValue(Node* head, int value)
+{
+    // Base case
+    if (head == NULL)
+    {
+        cout << "Value not found!" << endl;
+        return NULL;
+    }
+
+    // If value is found
+    if (head->data == value)
+    {
+        Node* temp = head->next;
+        delete head;
+        return temp;
+    }
+
+    // Recursive case
+    head->next = deleteValue(head->next, value);
+
+    return head;
+}
+
+// 5. Delete a node at a given position recursively
+Node* deletePosition(Node* head, int pos)
+{
+    // Invalid position
+    if (pos < 1 || head == NULL)
+    {
+        cout << "Invalid position!" << endl;
+        return head;
+    }
+
+    // Delete first node
+    if (pos == 1)
+    {
+        Node* temp = head->next;
+        delete head;
+        return temp;
+    }
+
+    // Recursive case
+    head->next = deletePosition(head->next, pos - 1);
+
+    return head;
+}
+
+// 6. Search for a value recursively
+int search(Node* head, int value, int position = 1)
+{
+    // Base case
+    if (head == NULL)
+    {
+        return -1;
+    }
+
+    // Value found
+    if (head->data == value)
+    {
+        return position;
+    }
+
+    // Recursive case
+    return search(head->next, value, position + 1);
+}
+
+// 7. Print linked list recursively
+void display(Node* head)
+{
+    // Base case
+    if (head == NULL)
+    {
+        return;
+    }
+
+    cout << head->data << " ";
+
+    // Recursive case
+    display(head->next);
+}
+
+// Main function
+int main()
+{
+    Node* head = NULL;
+    int result;
+
+    cout << "SINGLY LINKED LIST OPERATIONS" << endl;
+
+    // Insertion at beginning
+    cout << "\n1. Insert at Beginning: 10" << endl;
+    head = insertBeginning(head, 10);
+    display(head);
+
+    // Insertion at end
+    cout << "\n\n2. Insert at End: 30" << endl;
+    head = insertEnd(head, 30);
+    display(head);
+
+    // Insertion at given position
+    cout << "\n\n3. Insert 20 at Position 2" << endl;
+    head = insertPosition(head, 20, 2);
+    display(head);
+
+    // Another insertion at end
+    cout << "\n\n4. Insert at End: 40" << endl;
+    head = insertEnd(head, 40);
+    display(head);
+
+    // Delete by value
+    cout << "\n\n5. Delete Value: 20" << endl;
+    head = deleteValue(head, 20);
+    display(head);
+
+    // Delete at given position
+    cout << "\n\n6. Delete at Position 2" << endl;
+    head = deletePosition(head, 2);
+    display(head);
+
+    // Search for a value
+    cout << "\n\n7. Search for Value: 40" << endl;
+    result = search(head, 40);
+
+    if (result != -1)
+    {
+        cout << "Value found at position: " << result << endl;
+    }
+    else
+    {
+        cout << "Value not found!" << endl;
+    }
+
+    // Search for a missing value
+    cout << "\n8. Search for Value: 100" << endl;
+    result = search(head, 100);
+
+    if (result != -1)
+    {
+        cout << "Value found at position: " << result << endl;
+    }
+    else
+    {
+        cout << "Value not found! (Position -1)" << endl;
+    }
+
+    // Free remaining nodes recursively
+    head = deletePosition(head, 1);
+    head = deletePosition(head, 1);
+
+    return 0;
+}

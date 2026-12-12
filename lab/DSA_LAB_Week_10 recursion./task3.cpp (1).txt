@@ -1,0 +1,38 @@
+
+#include <iostream>
+using namespace std;
+
+// Recursive function to find maximum element
+int findMax(int arr[], int size)
+{
+    // Base case
+    if (size == 1)
+    {
+        return arr[0];
+    }
+
+    // Recursive case
+    int max = findMax(arr, size - 1);
+
+    // Compare last element with previous maximum
+    if (arr[size - 1] > max)
+    {
+        return arr[size - 1];
+    }
+    else
+    {
+        return max;
+    }
+}
+
+int main()
+{
+    int arr[] = { 12, 5, 18, 7, 3 };
+    int size = 5;
+
+    int maximum = findMax(arr, size);
+
+    cout << "Maximum element: " << maximum << endl;
+
+    return 0;
+}

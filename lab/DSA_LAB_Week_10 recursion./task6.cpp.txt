@@ -1,0 +1,336 @@
+
+#include <iostream>
+using namespace std;
+
+// Doubly Linked List Node Structure
+struct Node
+{
+    int data;
+    Node* prev;
+    Node* next;
+};
+
+// (1) Insert at Beginning
+Node* insertBeginning(Node* head, int value)
+{
+    Node* newNode = new Node;
+
+    newNode->data = value;
+    newNode->prev = NULL;
+    newNode->next = head;
+
+    if (head != NULL)
+    {
+        head->prev = newNode;
+    }
+
+    return newNode;
+}
+
+// (2) Insert at End
+Node* insertEnd(Node* head, int value)
+{
+    // Base case
+    if (head == NULL)
+    {
+        Node* newNode = new Node;
+        newNode->data = value;
+        newNode->prev = NULL;
+        newNode->next = NULL;
+
+        return newNode;
+    }
+
+    // Recursive case
+    head->next = insertEnd(head->next, value);
+
+    // Update previous pointer
+    head->next->prev = head;
+
+    return head;
+}
+
+// (3) Insert at Specific Position
+Node* insertPosition(Node* head, int value, int pos)
+{
+    if (pos < 1)
+    {
+        cout << "Invalid position!" << endl;
+        return head;
+    }
+
+    // Insert at beginning
+    if (pos == 1)
+    {
+        return insertBeginning(head, value);
+    }
+
+    if (head == NULL)
+    {
+        cout << "Invalid position!" << endl;
+        return NULL;
+    }
+
+    // Recursive case
+    head->next = insertPosition(head->next, value, pos - 1);
+
+    if (head->next != NULL)
+    {
+        head->next->prev = head;
+    }
+
+    return head;
+}
+
+// (4) Delete Node by Value
+Node* deleteValue(Node* head, int value)
+{
+    // Base case
+    if (head == NULL)
+    {
+        cout << "Value not found!" << endl;
+        return NULL;
+    }
+
+    // If value is found
+    if (head->data == value)
+    {
+        Node* temp = head->next;
+
+        if (temp != NULL)
+        {
+            temp->prev = head->prev;
+        }
+
+        delete head;
+
+        return temp;
+    }
+
+    // Recursive case
+    head->next = deleteValue(head->next, value);
+
+    if (head->next != NULL)
+    {
+        head->next->prev = head;
+    }
+
+    return head;
+}
+
+// (5) Delete Node at Given Position
+Node* deletePosition(Node* head, int pos)
+{
+    if (pos < 1 || head == NULL)
+    {
+        cout << "Invalid position!" << endl;
+        return head;
+    }
+
+    // Delete first node
+    if (pos == 1)
+    {
+        Node* temp = head->next;
+
+        if (temp != NULL)
+        {
+            temp->prev = NULL;
+        }
+
+        delete head;
+
+        return temp;
+    }
+
+    // Recursive case
+    head->next = deletePosition(head->next, pos - 1);
+
+    if (head->next != NULL)
+    {
+        head->next->prev = head;
+    }
+
+    return head;
+}
+
+// (6) Search for a Value
+int search(Node* head, int value, int position = 1)
+{
+    // Base case
+    if (head == NULL)
+    {
+        return -1;
+    }
+
+    if (head->data == value)
+    {
+        return position;
+    }
+
+    // Recursive case
+    return search(head->next, value, position + 1);
+}
+
+// (7) Print in Forward Order
+void printForward(Node* head)
+{
+    if (head == NULL)
+    {
+        return;
+    }
+
+    cout << head->data << " ";
+
+    printForward(head->next);
+}
+
+// Find Last Node Recursively
+Node* findLast(Node* head)
+{
+    if (head == NULL || head->next == NULL)
+    {
+        return head;
+    }
+
+    return findLast(head->next);
+}
+
+// (8) Print in Reverse Order
+void printReverse(Node* tail)
+{
+    if (tail == NULL)
+    {
+        return;
+    }
+
+    cout << tail->data << " ";
+
+    printReverse(tail->prev);
+}
+
+// (9) Recursive Palindrome Check
+bool isPalindrome(Node* front, Node* rear)
+{
+    // Base case: Pointers meet or cross
+    if (front == NULL || rear == NULL ||
+        front == rear || front->next == rear)
+    {
+        return true;
+    }
+
+    // Compare front and rear data
+    if (front->data != rear->data)
+    {
+        return false;
+    }
+
+    // Recursive case: Move inward
+    return isPalindrome(front->next, rear->prev);
+}
+
+// Free memory recursively
+void deleteList(Node* head)
+{
+    if (head == NULL)
+    {
+        return;
+    }
+
+    Node* temp = head->next;
+
+    delete head;
+
+    deleteList(temp);
+}
+
+// Main Function
+int main()
+{
+    Node* head = NULL;
+    Node* tail = NULL;
+
+    int result;
+
+    cout << "DOUBLY LINKED LIST OPERATIONS" << endl;
+
+    // Insert at Beginning
+    cout << "\n1. Insert at Beginning: 10" << endl;
+    head = insertBeginning(head, 10);
+    printForward(head);
+
+    // Insert at End
+    cout << "\n\n2. Insert at End: 20" << endl;
+    head = insertEnd(head, 20);
+    printForward(head);
+
+    // Insert at End
+    cout << "\n\n3. Insert at End: 30" << endl;
+    head = insertEnd(head, 30);
+    printForward(head);
+
+    // Insert at Specific Position
+    cout << "\n\n4. Insert 20 at Position 2" << endl;
+    head = insertPosition(head, 20, 2);
+    printForward(head);
+
+    // Insert at End
+    cout << "\n\n5. Insert at End: 10" << endl;
+    head = insertEnd(head, 10);
+    printForward(head);
+
+    // Print Forward
+    cout << "\n\n6. Forward Traversal: ";
+    printForward(head);
+
+    // Find Tail
+    tail = findLast(head);
+
+    // Print Reverse
+    cout << "\n7. Reverse Traversal: ";
+    printReverse(tail);
+
+    // Search
+    cout << "\n\n8. Search for 30" << endl;
+    result = search(head, 30);
+
+    if (result != -1)
+    {
+        cout << "Value found at position: " << result << endl;
+    }
+    else
+    {
+        cout << "Value not found!" << endl;
+    }
+
+    // Delete by Value
+    cout << "\n9. Delete Value: 20" << endl;
+    head = deleteValue(head, 20);
+    printForward(head);
+
+    // Delete at Position
+    cout << "\n\n10. Delete at Position 2" << endl;
+    head = deletePosition(head, 2);
+    printForward(head);
+
+    // Find Tail Again
+    tail = findLast(head);
+
+    // Check Palindrome
+    cout << "\n\n11. Palindrome Check:" << endl;
+
+    if (isPalindrome(head, tail))
+    {
+        cout << "The list is a Palindrome." << endl;
+    }
+    else
+    {
+        cout << "The list is not a Palindrome." << endl;
+    }
+
+    // Free allocated memory
+    deleteList(head);
+    head = NULL;
+    tail = NULL;
+
+    return 0;
+}

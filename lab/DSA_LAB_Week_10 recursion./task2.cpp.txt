@@ -1,0 +1,42 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Recursive function to check palindrome
+bool isPalindrome(string str, int start, int end)
+{
+    // Base case: If pointers meet or cross
+    if (start >= end)
+    {
+        return true;
+    }
+
+    // Compare characters from both ends
+    if (str[start] != str[end])
+    {
+        return false;
+    }
+
+    // Recursive case: Move towards the center
+    return isPalindrome(str, start + 1, end - 1);
+}
+
+int main()
+{
+    string str;
+
+    cout << "Enter a string: ";
+    cin >> str;
+
+    if (isPalindrome(str, 0, str.length() - 1))
+    {
+        cout << str << " is a Palindrome." << endl;
+    }
+    else
+    {
+        cout << str << " is not a Palindrome." << endl;
+    }
+
+    return 0;
+}

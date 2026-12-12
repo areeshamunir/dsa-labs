@@ -1,0 +1,28 @@
+
+#include <iostream>
+using namespace std;
+
+// Recursive function to calculate array sum
+int sumArray(int arr[], int size)
+{
+    // Base case
+    if (size == 0)
+    {
+        return 0;
+    }
+
+    // Recursive case
+    return arr[size - 1] + sumArray(arr, size - 1);
+}
+
+int main()
+{
+    int arr[] = { 10, 20, 30, 40, 50 };
+    int size = 5;
+
+    int sum = sumArray(arr, size);
+
+    cout << "Sum of array elements = " << sum << endl;
+
+    return 0;
+}
