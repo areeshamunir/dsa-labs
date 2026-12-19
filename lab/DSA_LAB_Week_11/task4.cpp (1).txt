@@ -1,0 +1,105 @@
+
+#include <iostream>
+using namespace std;
+
+// Structure of a BST Node
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Function to create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Function to insert values into BST
+Node* insert(Node* root, int value) {
+
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// Recursive function to find minimum value
+int findMin(Node* root) {
+
+    if (root == NULL) {
+        cout << "Tree is empty!";
+        return -1;
+    }
+
+    // If there is no left child, this is minimum
+    if (root->left == NULL) {
+        return root->data;
+    }
+
+    // Recursively move to the left subtree
+    return findMin(root->left);
+}
+
+// Recursive function to find maximum value
+int findMax(Node* root) {
+
+    if (root == NULL) {
+        cout << "Tree is empty!";
+        return -1;
+    }
+
+    // If there is no right child, this is maximum
+    if (root->right == NULL) {
+        return root->data;
+    }
+
+    // Recursively move to the right subtree
+    return findMax(root->right);
+}
+
+// Main function
+int main() {
+
+    Node* root = NULL;
+    int n, value;
+
+    cout << "Enter the number of nodes: ";
+    cin >> n;
+
+    // Insert values into BST
+    for (int i = 0; i < n; i++) {
+
+        cout << "Enter value " << i + 1 << ": ";
+        cin >> value;
+
+        root = insert(root, value);
+    }
+
+    // Display minimum and maximum values
+    if (root != NULL) {
+        cout << "\nMinimum value in BST: "
+            << findMin(root);
+
+        cout << "\nMaximum value in BST: "
+            << findMax(root);
+    }
+    else {
+        cout << "\nBST is empty!";
+    }
+
+    return 0;
+}

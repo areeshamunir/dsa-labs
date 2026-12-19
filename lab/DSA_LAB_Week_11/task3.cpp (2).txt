@@ -1,0 +1,110 @@
+
+#include <iostream>
+using namespace std;
+
+// Structure of a BST Node
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Function to create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Function to insert a value into BST
+Node* insert(Node* root, int value) {
+
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// In-order Traversal
+void inOrder(Node* root) {
+
+    if (root == NULL)
+        return;
+
+    inOrder(root->left);
+    cout << root->data << " ";
+    inOrder(root->right);
+}
+
+// Recursive Search Function
+bool search(Node* root, int key) {
+
+    // If tree is empty or value is not found
+    if (root == NULL) {
+        return false;
+    }
+
+    // If value is found
+    if (root->data == key) {
+        return true;
+    }
+
+    // Search in left subtree
+    if (key < root->data) {
+        return search(root->left, key);
+    }
+
+    // Search in right subtree
+    else {
+        return search(root->right, key);
+    }
+}
+
+int main() {
+
+    Node* root = NULL;
+    int n, value, key;
+
+    // Input number of nodes
+    cout << "Enter the number of nodes: ";
+    cin >> n;
+
+    // Insert values into BST
+    for (int i = 0; i < n; i++) {
+
+        cout << "Enter value " << i + 1 << ": ";
+        cin >> value;
+
+        root = insert(root, value);
+    }
+
+    // Display BST elements
+    cout << "\nBST elements in ascending order: ";
+    inOrder(root);
+
+    // Ask user for search value
+    cout << "\n\nEnter value to search: ";
+    cin >> key;
+
+    // Perform recursive search
+    if (search(root, key)) {
+        cout << "\nValue " << key << " found in the BST.";
+    }
+    else {
+        cout << "\nValue " << key << " not found in the BST.";
+    }
+
+    return 0;
+}

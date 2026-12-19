@@ -1,0 +1,153 @@
+
+#include <iostream>
+using namespace std;
+
+// Structure of a BST Node
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Function to create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Function to insert values into BST
+Node* insert(Node* root, int value) {
+
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// Function to find minimum value node
+Node* findMin(Node* root) {
+
+    if (root->left == NULL) {
+        return root;
+    }
+
+    return findMin(root->left);
+}
+
+// Recursive function to delete a node
+Node* deleteNode(Node* root, int value) {
+
+    // Base case
+    if (root == NULL) {
+        return NULL;
+    }
+
+    // Search in left subtree
+    if (value < root->data) {
+        root->left = deleteNode(root->left, value);
+    }
+
+    // Search in right subtree
+    else if (value > root->data) {
+        root->right = deleteNode(root->right, value);
+    }
+
+    // Node found
+    else {
+
+        // Case 1: No child (leaf node)
+        if (root->left == NULL && root->right == NULL) {
+            delete root;
+            return NULL;
+        }
+
+        // Case 2: Only right child
+        else if (root->left == NULL) {
+            Node* temp = root->right;
+            delete root;
+            return temp;
+        }
+
+        // Case 2: Only left child
+        else if (root->right == NULL) {
+            Node* temp = root->left;
+            delete root;
+            return temp;
+        }
+
+        // Case 3: Two children
+        else {
+            Node* temp = findMin(root->right);
+
+            root->data = temp->data;
+
+            root->right = deleteNode(root->right, temp->data);
+        }
+    }
+
+    return root;
+}
+
+// In-order Traversal
+void inOrder(Node* root) {
+
+    if (root == NULL)
+        return;
+
+    inOrder(root->left);
+    cout << root->data << " ";
+    inOrder(root->right);
+}
+
+// Main function
+int main() {
+
+    Node* root = NULL;
+    int n, value, key;
+
+    cout << "Enter the number of nodes: ";
+    cin >> n;
+
+    // Insert values into BST
+    for (int i = 0; i < n; i++) {
+
+        cout << "Enter value " << i + 1 << ": ";
+        cin >> value;
+
+        root = insert(root, value);
+    }
+
+    // Display original BST
+    cout << "\nBST before deletion: ";
+    inOrder(root);
+
+    // Ask user for value to delete
+    cout << "\n\nEnter value to delete: ";
+    cin >> key;
+
+    // Check whether value exists
+    if (root == NULL) {
+        cout << "\nBST is empty!";
+    }
+    else {
+        root = deleteNode(root, key);
+
+        cout << "\nBST after deletion: ";
+        inOrder(root);
+    }
+
+    return 0;
+}

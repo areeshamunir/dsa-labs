@@ -1,0 +1,79 @@
+
+#include <iostream>
+using namespace std;
+
+// Structure of a BST Node
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+// Function to create a new node
+Node* createNode(int value) {
+    Node* newNode = new Node();
+
+    newNode->data = value;
+    newNode->left = NULL;
+    newNode->right = NULL;
+
+    return newNode;
+}
+
+// Function to insert a value into BST
+Node* insert(Node* root, int value) {
+
+    // If tree is empty, create a new node
+    if (root == NULL) {
+        return createNode(value);
+    }
+
+    // Insert into left subtree
+    if (value < root->data) {
+        root->left = insert(root->left, value);
+    }
+
+    // Insert into right subtree
+    else if (value > root->data) {
+        root->right = insert(root->right, value);
+    }
+
+    return root;
+}
+
+// In-order Traversal (Left, Root, Right)
+void inOrder(Node* root) {
+
+    if (root == NULL)
+        return;
+
+    inOrder(root->left);
+
+    cout << root->data << " ";
+
+    inOrder(root->right);
+}
+
+int main() {
+
+    Node* root = NULL;
+    int n, value;
+
+    cout << "Enter the number of nodes: ";
+    cin >> n;
+
+    // Insert values into BST
+    for (int i = 0; i < n; i++) {
+
+        cout << "Enter value " << i + 1 << ": ";
+        cin >> value;
+
+        root = insert(root, value);
+    }
+
+    // Display BST elements in ascending order
+    cout << "\nBST elements in ascending order: ";
+    inOrder(root);
+
+    return 0;
+}

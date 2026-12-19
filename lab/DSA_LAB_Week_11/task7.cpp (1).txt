@@ -1,0 +1,97 @@
+
+#include <iostream>
+using namespace std;
+
+// Recursive function to find the largest element
+int findLargest(int arr[], int n) {
+
+    if (n == 1)
+        return arr[0];
+
+    int largest = findLargest(arr, n - 1);
+
+    if (arr[n - 1] > largest)
+        return arr[n - 1];
+
+    return largest;
+}
+
+// Recursive function to check subset sum
+bool subsetSum(int arr[], int n, int target, int index) {
+
+    // Target achieved
+    if (target == 0)
+        return true;
+
+    // No elements left
+    if (index == n || target < 0)
+        return false;
+
+    // Include or exclude current element
+    return subsetSum(arr, n, target - arr[index], index + 1)
+        || subsetSum(arr, n, target, index + 1);
+}
+
+// Recursive function to find magic number
+int findMagic(int arr[], int n) {
+
+    // No elements left
+    if (n < 2)
+        return -1;
+
+    // Find largest number
+    int largest = findLargest(arr, n);
+
+    // Create a temporary array without largest
+    int temp[100];
+    int j = 0;
+    bool removed = false;
+
+    for (int i = 0; i < n; i++) {
+
+        if (arr[i] == largest && !removed) {
+            removed = true;
+        }
+        else {
+            temp[j] = arr[i];
+            j++;
+        }
+    }
+
+    // Check whether largest can be formed
+    if (subsetSum(temp, j, largest, 0)) {
+        return largest;
+    }
+
+    // Try again without the largest number
+    return findMagic(temp, j);
+}
+
+// Main function
+int main() {
+
+    int n;
+
+    cout << "Enter the number of elements: ";
+    cin >> n;
+
+    int arr[100];
+
+    cout << "Enter array elements: ";
+
+    for (int i = 0; i < n; i++) {
+        cin >> arr[i];
+    }
+
+    // Find and display magic number
+    int result = findMagic(arr, n);
+
+    if (result != -1) {
+        cout << "\nMagic Number: " << result;
+    }
+    else {
+        cout << "\nNo Magic Number Found!";
+    }
+
+    return 0;
+}
